@@ -1,0 +1,19 @@
+[build-system]
+requires = ["maturin>=1.0,<2.0"]
+build-backend = "maturin"
+
+[project]
+name = "pager-pdf-parser"
+version = "0.1.0"
+description = "Low-level PDF parser extracting basic document elements"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+
+[project.optional-dependencies]
+demo = ["matplotlib>=3.5", "Pillow>=9.0"]
+
+[tool.maturin]
+features = ["pyo3/extension-module"]
+manifest-path = "python/Cargo.toml"
+module-name = "pager_pdf_parser._core"
+python-source = "python"
